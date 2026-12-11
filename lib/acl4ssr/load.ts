@@ -1,6 +1,6 @@
 /**
- * Load ACL4SSR template files from the repository, with in-memory caching.
- * Template files live under templates/acl4ssr/ and are shipped inside the
+ * Load subscription template files from the repository, with in-memory caching.
+ * Template files live under templates/loyalsoldier/ and are shipped inside the
  * Docker image (COPY . .).
  */
 
@@ -18,10 +18,10 @@ export function loadAclTemplate(key: string): string {
 
   const variant = getAclTemplateVariant(key);
   if (!variant) {
-    throw new Error(`Unknown ACL4SSR template: ${key}`);
+    throw new Error(`Unknown subscription template: ${key}`);
   }
 
-  const filePath = path.join(process.cwd(), 'templates', 'acl4ssr', variant.file);
+  const filePath = path.join(process.cwd(), 'templates', 'loyalsoldier', variant.file);
   const content = readFileSync(filePath, 'utf-8');
   cache.set(key, content);
   return content;

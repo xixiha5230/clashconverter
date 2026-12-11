@@ -1,5 +1,5 @@
 /**
- * ACL4SSR template subscription types
+ * Subscription template types
  */
 
 export interface AclTemplateVariant {
@@ -17,7 +17,12 @@ export interface SubscriptionSettings {
 }
 
 /**
- * A parsed ruleset entry from the ACL4SSR ini template:
+ * Rule provider behavior supported by Clash/Mihomo.
+ */
+export type RuleProviderBehavior = 'classical' | 'domain' | 'ipcidr';
+
+/**
+ * A parsed ruleset entry from the subscription ini template:
  *   ruleset=<proxy group>,<payload>
  *
  * payload is either a remote rule list URL, or a built-in directive like
@@ -26,6 +31,7 @@ export interface SubscriptionSettings {
 export interface TemplateRuleSet {
   group: string;
   payload: string;
+  providerBehavior?: RuleProviderBehavior;
 }
 
 /**
@@ -42,7 +48,7 @@ export interface TemplateProxyFilter {
 }
 
 /**
- * A parsed custom_proxy_group entry from the ACL4SSR ini template:
+ * A parsed custom_proxy_group entry from the subscription ini template:
  *   custom_proxy_group=<name>`<type>`[<filters>...][`<url>`<interval>,<tolerance>]
  */
 export interface TemplateProxyGroup {

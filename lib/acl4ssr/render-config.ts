@@ -1,6 +1,6 @@
 /**
  * High-level entry point: resolve input to proxy nodes, then render the
- * selected ACL4SSR template into a full Clash subscription config.
+ * selected subscription template into a full Clash subscription config.
  */
 
 import { renderSubscriptionYaml } from './renderer';

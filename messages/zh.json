@@ -402,7 +402,7 @@
   },
   "subscriptionPanel": {
     "title": "生成订阅链接",
-    "subtitle": "基于 ACL4SSR 模板生成托管 Clash 配置，并得到可用于代理客户端的短订阅 URL。",
+    "subtitle": "基于 Loyalsoldier/clash-rules 生成托管 Clash 配置，并得到可用于代理客户端的短订阅 URL。",
     "inputPlaceholder": "粘贴代理链接（每行一个）、Clash YAML 配置或订阅链接",
     "templateLabel": "模板",
     "enableDnsLabel": "DNS 段",

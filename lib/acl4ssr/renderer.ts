@@ -1,5 +1,5 @@
 /**
- * Render an ACL4SSR-based Clash configuration from parsed proxies.
+ * Render a subscription-template-based Clash configuration from parsed proxies.
  * Produces a config with:
  *   - inlined proxies (from user nodes)
  *   - proxy-groups built from the template's custom_proxy_group entries
@@ -37,6 +37,11 @@ const BASIC_CONFIG = [
 ];
 
 const RULE_LIST_REFRESH_INTERVAL = 86400;
+
+function providerKey(payload: string, index: number): string {
+  const match = payload.match(/Loyalsoldier\/clash-rules@release\/([^/?#]+)\.txt/);
+  return match ? `loyalsoldier-${match[1]}` : `acl-${index}`;
+}
 
 function buildHeader(nodeCount: number): string[] {
   const now = new Date();
@@ -227,7 +232,9 @@ function buildRulesYaml(template: ParsedAclTemplate): string {
     }
 
     providerIndex += 1;
-    rules.push(`  - RULE-SET,acl-${providerIndex},${ruleSet.group}`);
+    rules.push(
+      `  - RULE-SET,${providerKey(payload, providerIndex)},${ruleSet.group}`
+    );
   }
 
   return rules.join('\n');
@@ -243,11 +250,13 @@ function buildRuleProviders(template: ParsedAclTemplate): Record<string, unknown
       continue;
     }
     providerIndex += 1;
-    providers[`acl-${providerIndex}`] = {
+    const key = providerKey(payload, providerIndex);
+    providers[key] = {
       type: 'http',
-      behavior: 'classical',
-      format: 'text',
+      behavior: ruleSet.providerBehavior ?? 'classical',
+      format: ruleSet.providerBehavior ? 'yaml' : 'text',
       url: payload,
+      path: `./ruleset/${key}.yaml`,
       interval: RULE_LIST_REFRESH_INTERVAL,
     };
   }
@@ -261,7 +270,7 @@ export interface RenderSubscriptionOptions {
 
 /**
  * Generate a complete Clash YAML subscription config from proxies and an
- * ACL4SSR ini template.
+ * ini subscription template.
  */
 export function renderSubscriptionYaml(
   proxies: ProxyNode[],

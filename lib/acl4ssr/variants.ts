@@ -1,6 +1,7 @@
 /**
- * Built-in ACL4SSR template variants.
- * Template files live under templates/acl4ssr/ and are read server-side.
+ * Built-in Loyalsoldier/clash-rules template variants.
+ * Template files live under templates/loyalsoldier/ and are read server-side.
+ * Keys remain stable so previously-created subscriptions continue to render.
  */
 
 export interface AclTemplateVariant {
@@ -13,39 +14,39 @@ export interface AclTemplateVariant {
 export const ACL_TEMPLATE_VARIANTS: readonly AclTemplateVariant[] = [
   {
     key: 'mini-multicountry',
-    file: 'ACL4SSR_Online_Mini_MultiCountry.ini',
-    label: 'ACL4SSR Online Mini MultiCountry',
-    desc: '精简版多国家分组，含去广告',
+    file: 'Loyalsoldier_Online_Mini_MultiCountry.ini',
+    label: 'Loyalsoldier Mini MultiCountry',
+    desc: '精简版多国家分组，使用 Loyalsoldier 规则集',
   },
   {
     key: 'mini',
-    file: 'ACL4SSR_Online_Mini.ini',
-    label: 'ACL4SSR Online Mini',
-    desc: '精简版',
+    file: 'Loyalsoldier_Online_Mini.ini',
+    label: 'Loyalsoldier Mini',
+    desc: '精简版，使用 Loyalsoldier 规则集',
   },
   {
     key: 'multicountry',
-    file: 'ACL4SSR_Online_MultiCountry.ini',
-    label: 'ACL4SSR Online MultiCountry',
-    desc: '完整版多国家分组，含去广告',
+    file: 'Loyalsoldier_Online_MultiCountry.ini',
+    label: 'Loyalsoldier MultiCountry',
+    desc: '多国家分组，使用 Loyalsoldier 规则集',
   },
   {
     key: 'full',
-    file: 'ACL4SSR_Online_Full.ini',
-    label: 'ACL4SSR Online Full',
-    desc: '完整版，含微软/苹果分流、各平台规则',
+    file: 'Loyalsoldier_Online_Full.ini',
+    label: 'Loyalsoldier Full',
+    desc: '完整版分组，使用 Loyalsoldier 规则集',
   },
   {
     key: 'full-netflix',
-    file: 'ACL4SSR_Online_Full_Netflix.ini',
-    label: 'ACL4SSR Online Full Netflix',
-    desc: '完整版，含奈飞独立分组',
+    file: 'Loyalsoldier_Online_Full_Media.ini',
+    label: 'Loyalsoldier Full Media',
+    desc: '完整版媒体分组，使用 Loyalsoldier 规则集',
   },
   {
     key: 'mini-adblockplus',
-    file: 'ACL4SSR_Online_Mini_AdblockPlus.ini',
-    label: 'ACL4SSR Online Mini AdblockPlus',
-    desc: '精简版，重点增强广告拦截',
+    file: 'Loyalsoldier_Online_Mini_Reject.ini',
+    label: 'Loyalsoldier Mini Reject',
+    desc: '精简版，使用 Loyalsoldier 拦截列表',
   },
 ];
 

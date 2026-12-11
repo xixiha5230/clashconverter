@@ -402,7 +402,7 @@
   },
   "subscriptionPanel": {
     "title": "Generate Subscription Link",
-    "subtitle": "Generate a hosted ACL4SSR-based Clash config and get a short subscription URL for your proxy client.",
+    "subtitle": "Generate a hosted Clash config based on Loyalsoldier/clash-rules and get a short subscription URL for your proxy client.",
     "inputPlaceholder": "Paste proxy links (one per line), a Clash YAML config, or a subscription URL",
     "templateLabel": "Template",
     "enableDnsLabel": "DNS section",

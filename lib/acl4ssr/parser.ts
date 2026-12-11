@@ -1,5 +1,5 @@
 /**
- * Parser for ACL4SSR Clash config `.ini` templates.
+ * Parser for Clash converter `.ini` subscription templates.
  *
  * These files follow the Clash for Windows custom rule generator format:
  *   [custom]
@@ -8,12 +8,19 @@
  *   enable_rule_generator=true
  */
 
-import type { ParsedAclTemplate, TemplateProxyFilter, TemplateProxyGroup, TemplateRuleSet } from './types';
+import type {
+  ParsedAclTemplate,
+  RuleProviderBehavior,
+  TemplateProxyFilter,
+  TemplateProxyGroup,
+  TemplateRuleSet,
+} from './types';
 
 const GROUP_TYPES = new Set(['select', 'url-test', 'fallback', 'load-balance']);
+const PROVIDER_BEHAVIORS = new Set<RuleProviderBehavior>(['classical', 'domain', 'ipcidr']);
 
 /**
- * Parse a raw ACL4SSR ini template into structured data.
+ * Parse a raw subscription ini template into structured data.
  * Lines starting with `;` (comments) and blank lines are skipped.
  */
 export function parseAclIni(content: string): ParsedAclTemplate {
@@ -53,13 +60,32 @@ function parseRuleSet(line: string, ruleSets: TemplateRuleSet[]): void {
 
   // A single ruleset= line may contain multiple comma separated payloads,
   // though current templates ship one payload per line.
-  for (const payload of payloads.split(',,')) {
-    const p = payload.trim();
+  for (const rawPayload of payloads.split(',,')) {
+    const p = rawPayload.trim();
     if (!p) {
       continue;
     }
-    ruleSets.push({ group: group.trim(), payload: p });
+    const [payload, providerBehavior] = parseProviderPayload(p);
+    ruleSets.push({
+      group: group.trim(),
+      payload,
+      providerBehavior,
+    });
   }
+}
+
+function parseProviderPayload(payload: string): [string, RuleProviderBehavior | undefined] {
+  const separatorIndex = payload.lastIndexOf('|');
+  if (separatorIndex === -1) {
+    return [payload, undefined];
+  }
+
+  const behavior = payload.slice(separatorIndex + 1) as RuleProviderBehavior;
+  if (!PROVIDER_BEHAVIORS.has(behavior)) {
+    return [payload, undefined];
+  }
+
+  return [payload.slice(0, separatorIndex), behavior];
 }
 
 function parseProxyGroup(line: string): TemplateProxyGroup | undefined {
